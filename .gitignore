@@ -1,0 +1,24 @@
+@'
+# Verilog simulation files
+*.vcd
+*.vvp
+*.out
+
+# Icarus Verilog compiled executables
+**/basic_gates
+**/half_adder
+**/full_adder
+**/mux2to1
+**/mux4to1
+**/demux1to2
+**/demux1to4
+**/traffic_light
+**/pwm
+
+# Temporary build folders
+build/
+
+# Operating system files
+Thumbs.db
+.DS_Store
+'@ | Set-Content -Encoding utf8 .gitignore

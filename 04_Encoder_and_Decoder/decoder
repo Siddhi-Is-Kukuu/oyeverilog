@@ -1,0 +1,78 @@
+#! /ucrt64/bin/vvp
+:ivl_version "13.0 (stable)" "(v13_0)";
+:ivl_delay_selection "TYPICAL";
+:vpi_time_precision - 12;
+:vpi_module "C:\msys64\ucrt64\lib\ivl\system.vpi";
+:vpi_module "C:\msys64\ucrt64\lib\ivl\vhdl_sys.vpi";
+:vpi_module "C:\msys64\ucrt64\lib\ivl\vhdl_textio.vpi";
+:vpi_module "C:\msys64\ucrt64\lib\ivl\v2005_math.vpi";
+:vpi_module "C:\msys64\ucrt64\lib\ivl\va_math.vpi";
+S_000001f2acfe3f40 .scope module, "decoder2to4_tb" "decoder2to4_tb" 2 2;
+ .timescale -9 -12;
+v000001f2acfe6380_0 .var "A0", 0 0;
+v000001f2acfe5e80_0 .var "A1", 0 0;
+v000001f2acfe6420_0 .net "Y0", 0 0, L_000001f2acf9ea70;  1 drivers
+v000001f2acfe6c40_0 .net "Y1", 0 0, L_000001f2acf9ebc0;  1 drivers
+v000001f2acfe6100_0 .net "Y2", 0 0, L_000001f2acf9eae0;  1 drivers
+v000001f2acfe69c0_0 .net "Y3", 0 0, L_000001f2acff3910;  1 drivers
+S_000001f2acfe4320 .scope module, "uut" "decoder2to4" 2 6, 3 1 0, S_000001f2acfe3f40;
+ .timescale 0 0;
+    .port_info 0 /INPUT 1 "A1";
+    .port_info 1 /INPUT 1 "A0";
+    .port_info 2 /OUTPUT 1 "Y0";
+    .port_info 3 /OUTPUT 1 "Y1";
+    .port_info 4 /OUTPUT 1 "Y2";
+    .port_info 5 /OUTPUT 1 "Y3";
+L_000001f2acf9ee60 .functor NOT 1, v000001f2acfe5e80_0, C4<0>, C4<0>, C4<0>;
+L_000001f2acf9f020 .functor NOT 1, v000001f2acfe6380_0, C4<0>, C4<0>, C4<0>;
+L_000001f2acf9ea70 .functor AND 1, L_000001f2acf9ee60, L_000001f2acf9f020, C4<1>, C4<1>;
+L_000001f2acf9efb0 .functor NOT 1, v000001f2acfe5e80_0, C4<0>, C4<0>, C4<0>;
+L_000001f2acf9ebc0 .functor AND 1, L_000001f2acf9efb0, v000001f2acfe6380_0, C4<1>, C4<1>;
+L_000001f2acf9f170 .functor NOT 1, v000001f2acfe6380_0, C4<0>, C4<0>, C4<0>;
+L_000001f2acf9eae0 .functor AND 1, v000001f2acfe5e80_0, L_000001f2acf9f170, C4<1>, C4<1>;
+L_000001f2acff3910 .functor AND 1, v000001f2acfe5e80_0, v000001f2acfe6380_0, C4<1>, C4<1>;
+v000001f2acfe6a60_0 .net "A0", 0 0, v000001f2acfe6380_0;  1 drivers
+v000001f2acfe6060_0 .net "A1", 0 0, v000001f2acfe5e80_0;  1 drivers
+v000001f2acfe61a0_0 .net "Y0", 0 0, L_000001f2acf9ea70;  alias, 1 drivers
+v000001f2acfe6240_0 .net "Y1", 0 0, L_000001f2acf9ebc0;  alias, 1 drivers
+v000001f2acfe6880_0 .net "Y2", 0 0, L_000001f2acf9eae0;  alias, 1 drivers
+v000001f2acfe5fc0_0 .net "Y3", 0 0, L_000001f2acff3910;  alias, 1 drivers
+v000001f2acfe6ce0_0 .net *"_ivl_0", 0 0, L_000001f2acf9ee60;  1 drivers
+v000001f2acfe62e0_0 .net *"_ivl_10", 0 0, L_000001f2acf9f170;  1 drivers
+v000001f2acfe6920_0 .net *"_ivl_2", 0 0, L_000001f2acf9f020;  1 drivers
+v000001f2acfe6ba0_0 .net *"_ivl_6", 0 0, L_000001f2acf9efb0;  1 drivers
+    .scope S_000001f2acfe3f40;
+T_0 ;
+    %vpi_call 2 16 "$dumpfile", "decoder2to4.vcd" {0 0 0};
+    %vpi_call 2 17 "$dumpvars", 32'sb00000000000000000000000000000000, S_000001f2acfe3f40 {0 0 0};
+    %vpi_call 2 18 "$display", "A1 A0 | Y0 Y1 Y2 Y3" {0 0 0};
+    %vpi_call 2 19 "$monitor", "%b  %b  | %b  %b  %b  %b", v000001f2acfe5e80_0, v000001f2acfe6380_0, v000001f2acfe6420_0, v000001f2acfe6c40_0, v000001f2acfe6100_0, v000001f2acfe69c0_0 {0 0 0};
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v000001f2acfe5e80_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v000001f2acfe6380_0, 0, 1;
+    %delay 10000, 0;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v000001f2acfe5e80_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v000001f2acfe6380_0, 0, 1;
+    %delay 10000, 0;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v000001f2acfe5e80_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v000001f2acfe6380_0, 0, 1;
+    %delay 10000, 0;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v000001f2acfe5e80_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v000001f2acfe6380_0, 0, 1;
+    %delay 10000, 0;
+    %vpi_call 2 27 "$finish" {0 0 0};
+    %end;
+    .thread T_0;
+# The file index is used to find the file name in the following table.
+:file_names 4;
+    "N/A";
+    "<interactive>";
+    "decoder2to4_tb.v";
+    "decoder2to4.v";
